@@ -1,0 +1,49 @@
+---
+layout: default
+title: Learn Sequeless
+---
+<div class="wrap page prose">
+<h1>Learn Sequeless</h1>
+<p class="lead">A crash course on the ideas that Sequeless is built from. It takes about a day to read, and one afternoon to do the hands-on part.</p>
+
+<h2>What you need first</h2>
+<p>The course assumes that you already know these things:</p>
+<ul>
+  <li>HTTP requests, methods and status codes, and JSON.</li>
+  <li>A CRUD REST API, from the client side and the server side.</li>
+  <li>A relational database and SQL.</li>
+  <li>A typed language and a validation library, such as TypeScript with Zod, or Java with Bean Validation.</li>
+</ul>
+<p>The course teaches these ideas from zero: RDF, IRIs, Turtle, JSON-LD, RDFS, OWL and SHACL; ontologies and the open-world assumption; hypermedia, HATEOAS, Hydra and the Richardson Maturity Model; and commands, queries, events and the outbox pattern.</p>
+
+<h2>What you can do after the course</h2>
+<ol>
+  <li>Read <code>reference.ttl</code> in sequeless-ontology, and say what each part does.</li>
+  <li>Write a small Ontology with a type, a SHACL shape and a state machine, and import it.</li>
+  <li>Add, edit and read objects through the REST API, and fire a transition.</li>
+  <li>Make an automation that calls a webhook, and send a signal back from outside.</li>
+  <li>Say which parts of Sequeless are built, and which parts are proposals.</li>
+</ol>
+
+<h2>The course</h2>
+<p>The course has six parts and 20 lessons. Each lesson teaches one idea. Each lesson links to the files in Sequeless that use the idea.</p>
+
+{% for n in (1..6) %}
+{% assign part_lessons = site.data.lessons | where: "part", n %}
+{% assign first_lesson = part_lessons | first %}
+<h3 id="part-{{ n }}">Part {{ n }}: {{ first_lesson.part_title }}</h3>
+<ol class="lessons">
+{% for lesson in part_lessons %}
+  <li><a href="{{ '/lessons/' | append: lesson.slug | append: '/' | relative_url }}">{{ lesson.title }}</a>. {{ lesson.summary }}</li>
+{% endfor %}
+</ol>
+{% endfor %}
+
+<h2>More</h2>
+<ul>
+  <li><a href="{{ '/apis/' | relative_url }}">APIs</a>: how a client learns the API, with OpenAPI and Hydra.</li>
+  <li><a href="{{ '/vocabulary/' | relative_url }}">Vocabulary</a>: the sq: terms.</li>
+  <li><a href="{{ '/glossary/' | relative_url }}">Glossary</a>: the terms that this course teaches, and the terms of the system glossary.</li>
+  <li><a href="https://sequeless.org/">sequeless.org</a>: what Sequeless does, and the product documentation.</li>
+</ul>
+</div>

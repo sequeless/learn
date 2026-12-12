@@ -1,0 +1,599 @@
+- term: label
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "owl:Class or rdf:Property"
+  value: "rdfs:Literal"
+  default: "Uses rdfs:label, or else the local name of the IRI."
+  meaning: "The label that the application shows for a type or a property. It overrides rdfs:label when both are present."
+
+- term: displayOrder
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "owl:Class or rdf:Property"
+  value: "xsd:integer"
+  default: "Without a value, the item sorts last."
+  meaning: "The number that sets the display position of a type or a property. A lower number appears first."
+
+- term: displayGroup
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "owl:Class or rdf:Property"
+  value: "xsd:string"
+  default: "No group."
+  meaning: "The name of the group that holds a type or a property. Items with the same group name appear together."
+
+- term: hidden
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "owl:Class or rdf:Property"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true to hide a type or a property in the application."
+
+- term: facet
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true to show a breakdown of the property values, with a count for each value. The breakdown covers the objects that match a browse."
+
+- term: indexed
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true to index the values of the property for queries."
+
+- term: searchable
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true to include the values of the property in text search."
+
+- term: readOnly
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true to stop writes to the property through the generic API. Derived properties are always read-only."
+
+- term: displayLabel
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true to make the property the display label of its type. The application shows a reference to an instance as this text, not as a raw id."
+
+- term: filterable
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "xsd:boolean"
+  default: "true"
+  meaning: "Sets whether a query can filter on the property. Set it to false to prevent filtering."
+
+- term: sortable
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "xsd:boolean"
+  default: "True when the maximum cardinality is exactly 1. Otherwise false."
+  meaning: "Sets whether a query can sort by the property. An explicit value overrides the default in either direction."
+
+- term: abstract
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "owl:Class"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true for a type that exists only for other types to specialise. The application does not offer this type for direct creation."
+
+- term: derivedBy
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "rdf:Property"
+  value: "sq:Rollup or sq:Plugin"
+  default: "None. The property stores its own value."
+  meaning: "Attaches a rule that computes the value of a property. The application does not accept a written value for such a property."
+
+- term: Rollup
+  group: Schema
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A derivation rule that applies an aggregate function to objects of a source type. The rule reaches the source objects through the property named by sq:via."
+
+- term: Plugin
+  group: Schema
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A derivation rule that runs code from a named plugin. The application loads the plugin by the name in sq:pluginName."
+
+- term: Criterion
+  group: Schema
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "One condition in the list of sq:filter. It names a property, an operator and a value."
+
+- term: function
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Rollup"
+  value: "One of the five individuals sq:count, sq:sum, sq:min, sq:max and sq:avg."
+  default: "None. Required."
+  meaning: "Names the aggregate function that the rollup applies. The application checks the value when the ontology is activated."
+
+- term: over
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Rollup"
+  value: "owl:Class"
+  default: "None. Required."
+  meaning: "Names the source type. The rollup aggregates the objects of this type."
+
+- term: via
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Rollup"
+  value: "rdf:Property"
+  default: "None. Required."
+  meaning: "Names the relationship that links an object to its source objects. The rollup follows this relationship."
+
+- term: of
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Rollup"
+  value: "rdf:Property"
+  default: "None. Required for sum, min, max and avg. Not used for count."
+  meaning: "Names the property of the source objects that the rollup aggregates. Do not set it for count."
+
+- term: filter
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Rollup"
+  value: "An ordered list of sq:Criterion nodes."
+  default: "Empty list. No condition narrows the source objects."
+  meaning: "Lists the conditions that narrow the source objects. Each condition is a sq:Criterion node."
+
+- term: property
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Criterion, sq:SetProperty or sq:PropertyAssignment"
+  value: "rdf:Property"
+  default: "None. Required."
+  meaning: "Names the property that a condition tests or an action sets."
+
+- term: operator
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Criterion"
+  value: "One of the eleven individuals, such as sq:eq or sq:contains."
+  default: "None. Required."
+  meaning: "Names the comparison that a condition applies. The operators sq:lt, sq:lte, sq:gt and sq:gte apply only to number properties."
+
+- term: value
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Criterion, sq:SetProperty or sq:PropertyAssignment"
+  value: "rdfs:Literal"
+  default: "None. Not used with sq:isNull or sq:notNull."
+  meaning: "Gives the value that a condition compares with, or the value that an action sets. An action can set the result of sq:expression instead."
+
+- term: pluginName
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Plugin"
+  value: "xsd:string"
+  default: "None. Required."
+  meaning: "Names the plugin. The application loads the plugin by this name."
+
+- term: materialised
+  group: Schema
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Rollup or sq:Plugin"
+  value: "xsd:boolean"
+  default: "false"
+  meaning: "Set to true on a rollup to store its value, so that the application can filter and sort on it. A plugin cannot use true."
+
+- term: count
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:function that counts the source objects. It does not use sq:of."
+
+- term: sum
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:function. It adds the values of the property named by sq:of."
+
+- term: min
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:function. It gives the lowest value of the property named by sq:of."
+
+- term: max
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:function. It gives the highest value of the property named by sq:of."
+
+- term: avg
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:function. It gives the average of the values of the property named by sq:of."
+
+- term: eq
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property equals the value."
+
+- term: ne
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property does not equal the value."
+
+- term: in
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property matches one of several candidate values."
+
+- term: lt
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property is less than the value, for number properties only."
+
+- term: lte
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property is less than or equal to the value, for number properties only."
+
+- term: gt
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property is greater than the value, for number properties only."
+
+- term: gte
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property is greater than or equal to the value, for number properties only."
+
+- term: contains
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property contains the value."
+
+- term: startsWith
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property starts with the value."
+
+- term: isNull
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property has no value."
+
+- term: notNull
+  group: Schema
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:operator. The property has a value."
+
+- term: StateMachine
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "Defines the states and transitions of a type. It is attached to the type by sq:appliesTo."
+
+- term: State
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A named state that an object of a type can be in. It reuses sq:label and sq:displayOrder for its display name and order."
+
+- term: Transition
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A named move from one state to another state. It can have a guard, a guard message and an ordered list of actions."
+
+- term: SetProperty
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "An action that sets one property. It uses sq:property and either sq:value or sq:expression."
+
+- term: CreateObject
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "An action that creates an object of the type named by sq:type. It sets the properties in its sq:properties list."
+
+- term: PropertyAssignment
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "One property and value pair in the sq:properties list of a sq:CreateObject action. It uses sq:property and either sq:value or sq:expression."
+
+- term: Webhook
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "An action that calls an external address. It uses sq:url, sq:method and an optional sq:body."
+
+- term: Log
+  group: Behaviour
+  kind: owl:Class
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "An action that records the text in sq:message."
+
+- term: appliesTo
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:StateMachine"
+  value: "owl:Class"
+  default: "None. Required."
+  meaning: "Names the type that a state machine governs. The application uses this link to find the state machine of a type."
+
+- term: initialState
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:StateMachine"
+  value: "sq:State"
+  default: "None. Required."
+  meaning: "Names the state that a new object starts in."
+
+- term: state
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:StateMachine"
+  value: "sq:State"
+  default: "None. At least one is required."
+  meaning: "Names a state of the state machine. The term can repeat, and the order of values does not matter."
+
+- term: transition
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:StateMachine"
+  value: "sq:Transition"
+  default: "Empty. No transitions."
+  meaning: "Names a transition of the state machine. The term can repeat, and the order of values does not matter."
+
+- term: name
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "xsd:string"
+  default: "None. Required."
+  meaning: "The name of the transition. The API calls the transition by this name."
+
+- term: from
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "sq:State"
+  default: "None. Required."
+  meaning: "Names the state that the transition starts from."
+
+- term: to
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "sq:State"
+  default: "None. Required."
+  meaning: "Names the state that the transition moves the object to."
+
+- term: trigger
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "One of four individuals: sq:UserAction, sq:OnChange, sq:Timer and sq:ExternalSignal."
+  default: "None. Required."
+  meaning: "Names the event that fires the transition. The application checks the value when the ontology is activated."
+
+- term: watch
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "rdf:Property"
+  default: "Absent. The transition watches only its own object."
+  meaning: "Names the relationship properties that an sq:OnChange trigger watches. The order of the values does not matter."
+
+- term: after
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "xsd:string"
+  default: "None. Required for sq:Timer. The duration must be greater than zero."
+  meaning: "The wait time for a sq:Timer trigger, after the object enters the from state. Use the ISO 8601 duration format, such as PT72H."
+
+- term: signalName
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "xsd:string"
+  default: "None. Required for sq:ExternalSignal."
+  meaning: "The name of the signal that fires an sq:ExternalSignal trigger. The name must not be blank."
+
+- term: guard
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "xsd:string"
+  default: "Absent. The transition is always available."
+  meaning: "An expression that must be true before the transition runs."
+
+- term: guardMessage
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "xsd:string"
+  default: "Absent. The application uses a generic message."
+  meaning: "The message that the application returns when the guard fails."
+
+- term: action
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Transition"
+  value: "An ordered list of sq:SetProperty, sq:CreateObject, sq:Webhook and sq:Log nodes."
+  default: "Empty list. The transition runs no actions."
+  meaning: "Lists the actions that the transition runs, in the order given."
+
+- term: type
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:CreateObject"
+  value: "owl:Class"
+  default: "None. Required."
+  meaning: "Names the type of the object that a sq:CreateObject action creates."
+
+- term: properties
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:CreateObject"
+  value: "An ordered list of sq:PropertyAssignment nodes."
+  default: "Empty list. No property is set."
+  meaning: "Lists the property values that a sq:CreateObject action sets on the new object."
+
+- term: url
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Webhook"
+  value: "xsd:string"
+  default: "None. Required."
+  meaning: "The external address that the webhook calls."
+
+- term: method
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Webhook"
+  value: "xsd:string"
+  default: "POST"
+  meaning: "The HTTP method that the webhook uses to call the address."
+
+- term: body
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Webhook"
+  value: "xsd:string"
+  default: "Absent. The request has no body."
+  meaning: "The text that the webhook sends in the request body."
+
+- term: message
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:Log"
+  value: "xsd:string"
+  default: "None. Required."
+  meaning: "The text that the log action records."
+
+- term: expression
+  group: Behaviour
+  kind: owl:AnnotationProperty
+  applies_to: "sq:SetProperty or sq:PropertyAssignment"
+  value: "xsd:string"
+  default: "Absent. Use sq:value instead."
+  meaning: "An expression that the application evaluates to get the value to set."
+
+- term: UserAction
+  group: Behaviour
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:trigger. The transition runs only when a caller starts it through the API."
+
+- term: OnChange
+  group: Behaviour
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:trigger. The application checks the transition again when the object or a watched object changes."
+
+- term: Timer
+  group: Behaviour
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:trigger. The transition runs after the wait time in sq:after has passed."
+
+- term: ExternalSignal
+  group: Behaviour
+  kind: owl:NamedIndividual
+  applies_to: "None"
+  value: "None"
+  default: ""
+  meaning: "A value of sq:trigger. The transition runs when the application receives the signal named in sq:signalName."

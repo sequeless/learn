@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign number = 0 %}
+{% for item in site.data.lessons %}{% if item.slug == page.slug %}{% assign number = item.number %}{% assign current_part = item.part %}{% assign current_part_title = item.part_title %}{% endif %}{% endfor %}
+{% assign total = site.data.lessons | size %}
+{% if number > 1 %}{% assign prev_index = number | minus: 2 %}{% assign prev = site.data.lessons[prev_index] %}{% endif %}
+{% if number < total %}{% assign next = site.data.lessons[number] %}{% endif %}
+<div class="wrap page prose lesson">
+<p class="label">Part {{ current_part }}: {{ current_part_title }} &middot; Lesson {{ number }} of {{ total }}</p>
+<h1>{{ page.title }}</h1>
+{{ content }}
+<nav class="lesson-nav" aria-label="Lessons">
+{% if prev %}<a class="prev" href="{{ '/lessons/' | append: prev.slug | append: '/' | relative_url }}">&larr; {{ prev.title }}</a>{% endif %}
+{% if next %}<a class="next" href="{{ '/lessons/' | append: next.slug | append: '/' | relative_url }}">{{ next.title }} &rarr;</a>{% endif %}
+</nav>
+</div>

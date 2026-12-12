@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<link rel="stylesheet" href="https://sequeless.org/assets/css/sequeless.css">
+<link rel="stylesheet" href="{{ '/assets/css/learn.css' | relative_url }}">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="{{ site.site_home }}/" aria-label="Sequeless home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" style="fill:var(--mark)"/><path d="M17 7.5H10.5a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6H7" fill="none" style="stroke:var(--mark-ink)" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="7.5" r="2.1" style="fill:var(--mark-ink)"/><circle cx="12" cy="13.5" r="2.1" style="fill:var(--mark-dot)"/><circle cx="7" cy="19.5" r="2.1" style="fill:var(--mark-ink)"/></svg><span>sequeless</span></a>
+<nav>
+<a class="mobile-only{% if page.url == '/' %} on{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Course</a>
+<details class="parts-menu mobile-only">
+<summary>Parts</summary>
+<div class="parts-list">
+<a href="{{ '/#part-1' | relative_url }}">1. Why Sequeless</a>
+<a href="{{ '/#part-2' | relative_url }}">2. Web architecture</a>
+<a href="{{ '/#part-3' | relative_url }}">3. Linked data</a>
+<a href="{{ '/#part-4' | relative_url }}">4. Modelling</a>
+<a href="{{ '/#part-5' | relative_url }}">5. Behaviour and architecture</a>
+<a href="{{ '/#part-6' | relative_url }}">6. Hands-on</a>
+</div>
+</details>
+<a class="desk-only{% if page.part == 1 %} on{% endif %}" href="{{ '/#part-1' | relative_url }}"{% if page.part == 1 %} aria-current="page"{% endif %}>Why</a>
+<a class="desk-only{% if page.part == 2 %} on{% endif %}" href="{{ '/#part-2' | relative_url }}"{% if page.part == 2 %} aria-current="page"{% endif %}>Web</a>
+<a class="desk-only{% if page.part == 3 %} on{% endif %}" href="{{ '/#part-3' | relative_url }}"{% if page.part == 3 %} aria-current="page"{% endif %}>Linked data</a>
+<a class="desk-only{% if page.part == 4 %} on{% endif %}" href="{{ '/#part-4' | relative_url }}"{% if page.part == 4 %} aria-current="page"{% endif %}>Modelling</a>
+<a class="desk-only{% if page.part == 5 %} on{% endif %}" href="{{ '/#part-5' | relative_url }}"{% if page.part == 5 %} aria-current="page"{% endif %}>Behaviour</a>
+<a class="desk-only{% if page.part == 6 %} on{% endif %}" href="{{ '/#part-6' | relative_url }}"{% if page.part == 6 %} aria-current="page"{% endif %}>Hands-on</a>
+<a class="{% if page.url == '/glossary/' %}on{% endif %}" href="{{ '/glossary/' | relative_url }}"{% if page.url == '/glossary/' %} aria-current="page"{% endif %}>Glossary</a>
+</nav>
+</div></header>
+<main>
+{{ content }}
+</main>
+<script type="module">
+  // Diagrams: a fenced "mermaid" block becomes a diagram. The colours come from the
+  // variables of sequeless.css, so the diagrams follow the brand kit (Decision D8).
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
+  const styles = getComputedStyle(document.documentElement);
+  const brand = (name) => styles.getPropertyValue(name).trim();
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: 'strict',
+    theme: 'base',
+    fontFamily: 'Inter, system-ui, sans-serif',
+    themeVariables: {
+      background: brand('--paper-0'),
+      primaryColor: brand('--brand-100'),
+      primaryBorderColor: brand('--brand-600'),
+      primaryTextColor: brand('--ink-900'),
+      secondaryColor: brand('--accent-100'),
+      secondaryBorderColor: brand('--accent-700'),
+      secondaryTextColor: brand('--ink-900'),
+      tertiaryColor: brand('--paper-100'),
+      lineColor: brand('--ink-700'),
+      textColor: brand('--ink-900'),
+      noteBkgColor: brand('--brand-50'),
+      noteBorderColor: brand('--brand-200'),
+      noteTextColor: brand('--ink-900'),
+    },
+  });
+  document.querySelectorAll('pre > code.language-mermaid').forEach((code) => {
+    const box = document.createElement('div');
+    box.className = 'mermaid';
+    box.textContent = code.textContent;
+    code.parentElement.replaceWith(box);
+  });
+  await mermaid.run({ querySelector: '.mermaid' });
+</script>
+</body>
+</html>

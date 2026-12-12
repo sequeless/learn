@@ -1,0 +1,54 @@
+@prefix ex:   <https://sequeless.org/ns/ref#> .
+@prefix sq:   <https://sequeless.org/ns/meta#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+<https://sequeless.org/ns/ref>
+    a owl:Ontology .
+
+# One type: a task. Its total takes a single value.
+ex:Task
+    a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty ex:total ;
+          owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    sq:label "Task" .
+
+ex:total
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Task ;
+    rdfs:range xsd:decimal ;
+    sq:label "Total" ;
+    sq:displayOrder "1"^^xsd:integer .
+
+# One SHACL shape: a total cannot be negative.
+ex:TaskShape
+    a sh:NodeShape ;
+    sh:targetClass ex:Task ;
+    sh:property [
+        sh:path ex:total ;
+        sh:minInclusive 0 ;
+    ] .
+
+# One state machine, with one transition that has a sq:Webhook action.
+ex:TaskLifecycle
+    a sq:StateMachine ;
+    sq:appliesTo ex:Task ;
+    sq:initialState ex:Open ;
+    sq:state ex:Open, ex:Paid ;
+    sq:transition
+        [ a sq:Transition ;
+          sq:name "pay" ;
+          sq:from ex:Open ; sq:to ex:Paid ;
+          sq:trigger sq:UserAction ;
+          sq:action
+            ( [ a sq:Webhook ;
+                sq:url "https://example.org/hooks/order-paid" ;
+                sq:method "POST" ;
+                sq:body "{\"order\": \"${self.total}\"}" ] ) ] .
+
+ex:Open a sq:State ; sq:label "Open" ; sq:displayOrder "1"^^xsd:integer .
+ex:Paid a sq:State ; sq:label "Paid" ; sq:displayOrder "2"^^xsd:integer .

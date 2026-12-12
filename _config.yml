@@ -1,0 +1,20 @@
+title: Learn Sequeless
+description: "A crash course on the ideas behind Sequeless: semantics, web architecture, linked data and modelling."
+url: "https://sequeless.org"
+baseurl: "/learn"
+
+github_org: "https://github.com/sequeless"
+site_home: "https://sequeless.org"
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - vendor

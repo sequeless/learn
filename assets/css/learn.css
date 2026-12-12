@@ -1,0 +1,142 @@
+/* Styles that only the Learn course uses. Every colour, font and radius comes from sequeless.css (Decision D8). */
+
+.lesson .label,
+.page .label {
+  margin: 0 0 4px;
+}
+
+.lessons {
+  padding-left: 20px;
+}
+
+.lessons li {
+  margin: 10px 0;
+}
+
+.lessons li a {
+  font-weight: 600;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--ink-700);
+  margin-top: 12px;
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.lesson-nav a {
+  font-weight: 600;
+}
+
+.lesson-nav .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.prose details {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-0);
+}
+
+.prose details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--brand-700);
+}
+
+.prose details[open] summary {
+  margin-bottom: 8px;
+}
+
+/* Header navigation. On a desktop the six parts show in the bar. On a phone the bar
+   shows Course, a Parts menu and Glossary. */
+.mobile-only {
+  display: none;
+}
+
+.parts-menu {
+  position: relative;
+}
+
+.parts-menu summary {
+  cursor: pointer;
+  color: var(--ink-700);
+  font-weight: 500;
+  list-style: none;
+}
+
+.parts-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.parts-list {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 230px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-0);
+}
+
+.parts-list a {
+  padding: 8px 10px;
+  border-radius: 6px;
+  white-space: normal;
+  font-weight: 500;
+}
+
+.parts-list a:hover {
+  background: var(--brand-50);
+}
+
+@media (max-width: 600px) {
+  .desk-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+}
+
+/* Diagrams drawn from a mermaid block. Wide diagrams scroll sideways on a phone. */
+.mermaid {
+  margin: 16px 0;
+  padding: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-0);
+  text-align: center;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* sequeless.css styles every .label as a small upper-case caption. Mermaid uses the same
+   class for node and edge labels, so the diagram labels keep their own case. */
+.mermaid .label {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink-900);
+}

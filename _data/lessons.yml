@@ -1,0 +1,22 @@
+# One entry for each lesson, in order. The home page and the lesson layout read this file.
+# The title of each lesson page must equal its title here.
+- {number: 1, part: 1, part_title: "Why Sequeless", slug: the-problem, title: "The problem", summary: "Why each program defines meaning again, and how Sequeless defines it once."}
+- {number: 2, part: 1, part_title: "Why Sequeless", slug: ontology-and-semantics, title: "Ontology and semantics", summary: "What an ontology is, and what it adds to a database schema."}
+- {number: 3, part: 2, part_title: "Web architecture", slug: resources-and-methods, title: "Resources and methods", summary: "Resources, URIs and HTTP methods, and the routes that Sequeless serves."}
+- {number: 4, part: 2, part_title: "Web architecture", slug: richardson-maturity-model, title: "The Richardson Maturity Model", summary: "Four levels of REST, and where Sequeless stands on them."}
+- {number: 5, part: 2, part_title: "Web architecture", slug: hateoas-and-hydra, title: "HATEOAS and Hydra", summary: "Links in each response, and the vocabulary that describes them."}
+- {number: 6, part: 2, part_title: "Web architecture", slug: http-semantics, title: "HTTP semantics", summary: "Content negotiation, ETag and If-Match, and problem details for errors."}
+- {number: 7, part: 3, part_title: "Linked data", slug: triples-and-graphs, title: "Triples and graphs", summary: "A fact as a triple, and a set of triples as a graph."}
+- {number: 8, part: 3, part_title: "Linked data", slug: iris-and-literals, title: "IRIs and literals", summary: "Names that work everywhere, and values with datatypes."}
+- {number: 9, part: 3, part_title: "Linked data", slug: turtle, title: "Turtle", summary: "A text syntax for triples, and the Ontology file that Sequeless imports."}
+- {number: 10, part: 3, part_title: "Linked data", slug: json-ld, title: "JSON-LD", summary: "JSON that is also RDF, with a context that maps keys to IRIs."}
+- {number: 11, part: 4, part_title: "Modelling", slug: rdfs-and-owl, title: "RDFS and OWL", summary: "Classes, subclasses, properties and cardinality."}
+- {number: 12, part: 4, part_title: "Modelling", slug: open-world-and-reasoning, title: "The open world and reasoning", summary: "Missing facts are unknown, and a reasoner adds facts. OWL does not reject data."}
+- {number: 13, part: 4, part_title: "Modelling", slug: shacl, title: "SHACL", summary: "Shapes that data must satisfy, and the report of each violation."}
+- {number: 14, part: 4, part_title: "Modelling", slug: the-sq-vocabulary, title: "The sq: vocabulary", summary: "Annotations that add labels, order, facets and derived properties."}
+- {number: 15, part: 4, part_title: "Modelling", slug: state-machines-and-guards, title: "State machines and guards", summary: "States, transitions and guards, and how a dry run tests a guard."}
+- {number: 16, part: 5, part_title: "Behaviour and architecture", slug: commands-queries-events, title: "Commands, queries and events", summary: "Separate the side that changes state from the side that reads it."}
+- {number: 17, part: 5, part_title: "Behaviour and architecture", slug: automation, title: "Automation", summary: "Triggers that start actions, and the Runs that record them."}
+- {number: 18, part: 5, part_title: "Behaviour and architecture", slug: querying, title: "Querying", summary: "A filter language that only reads, and facets that count values."}
+- {number: 19, part: 6, part_title: "Hands-on", slug: build-your-first-model, title: "Build your first model", summary: "Write, import, use and automate a small model with the prototype."}
+- {number: 20, part: 6, part_title: "Hands-on", slug: connect-your-systems, title: "Connect your systems", summary: "Connect a system to Sequeless now, and see what is still proposed."}
