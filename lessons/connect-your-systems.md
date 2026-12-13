@@ -22,15 +22,15 @@ The caller reads the HTTP status code in the answer. For example, a signal sent 
 
 ## In Sequeless
 
-This lesson continues from [lesson 19]({{ "/lessons/build-your-first-model/" | relative_url }}). Alex uses the same prototype branch, and the API still runs on port 8080 with `sequeless.automation.adapter=inprocess`. The PostgreSQL address note in lesson 19 applies here too.
+This lesson continues from [lesson 19]({{ "/lessons/build-your-first-model/" | relative_url }}). Alex uses the same prototype, and the API still runs on port 8080 with `sequeless.automation.adapter=inprocess`. The PostgreSQL address note in lesson 19 applies here too.
 
-The prototype branch builds two directions, in three ways:
+The prototype builds two directions, in three ways:
 
 - A client calls the REST API. The routes `/api/objects/{type}` and `/api/objects/{type}/{id}` serve every type of the Ontology ([REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md)).
 - Sequeless calls an outside system. A transition with a `sq:Webhook` action sends the request. The adapter named by `sequeless.automation.adapter` sends it ([configuration page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/configuration.md), [automation page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/architecture/automation.md)). The inprocess adapter is a released artifact, not code in this repository. The app log names its jar, `automation-inprocess-adapter-0.1.2.jar`.
 - An outside system calls Sequeless. It sends `POST /api/objects/{type}/{id}/signals/{name}`. The transition whose `sq:signalName` matches fires. The API answers `202` with no body ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)).
 
-This branch has no login, no SPARQL endpoint and no triple store. The API has no identity provider, as the [README](https://github.com/sequeless/sequeless-prototype/blob/main/README.md) says. Objects live in PostgreSQL. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md) has no SPARQL route.
+The prototype has no login, no SPARQL endpoint and no triple store. The API has no identity provider, as the [README](https://github.com/sequeless/sequeless-prototype/blob/main/README.md) says. Objects live in PostgreSQL. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md) has no SPARQL route.
 
 The sequence below shows the signal, the transition and the webhook. The reader's curl calls act as the outside system.
 
@@ -210,7 +210,7 @@ Without the setting, the relay sends no webhook ([OutboxRelay.java](https://gith
 
 ### What is built and what is proposed
 
-The three ways above are built in this prototype branch. Hydra operations are not built. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md) lists them as still not built. This lesson uses none of them.
+The three ways above are built in this prototype. Hydra operations are not built. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md) lists them as still not built. This lesson uses none of them.
 
 <div class="note" markdown="1">
 
@@ -243,6 +243,6 @@ The receiver got one `POST` to `/hook` with the body `{"order": "75"}`.
 <details markdown="1">
 <summary>Answer</summary>
 
-The MCP server over the Hydra API, in sequeless-home PR 5, is proposed. Hydra operations are not built in this prototype branch.
+The MCP server over the Hydra API, in sequeless-home PR 5, is proposed. Hydra operations are not built in this prototype.
 
 </details>
