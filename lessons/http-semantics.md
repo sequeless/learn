@@ -57,7 +57,7 @@ sequenceDiagram
 
 ```json
 {
-  "type": "https://sequeless.dev/problems/precondition-required",
+  "type": "https://sequeless.org/problems/precondition-required",
   "title": "Precondition required",
   "status": 428,
   "detail": "A version is required: supply either a body 'version' or an 'If-Match' header"
@@ -74,7 +74,7 @@ The version rules are in [ApiExceptionAdvice.java](https://github.com/sequeless/
 
 ### Errors
 
-Most errors are problem documents with the media type `application/problem+json`. Each problem type URI begins with `https://sequeless.dev/problems/`. A missing type (404) or a denied request (403) returns an `ErrorResponse`, which has a `message` member. A rejected ontology import (422) returns an `OntologyReportResponse`.
+Most errors are problem documents with the media type `application/problem+json`. Each problem type URI begins with `https://sequeless.org/problems/`. Earlier releases used `sequeless.dev`. A missing type (404) or a denied request (403) returns an `ErrorResponse`, which has a `message` member. A rejected ontology import (422) returns an `OntologyReportResponse`.
 
 A validation error returns 400 with the type `validation`. It has a `source` member, which is `structural` or `shacl`, and a `violations` array. Each violation has `property`, `propertyIri` and `message`. The `property` and `propertyIri` members are null for a violation on the whole object.
 

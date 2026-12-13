@@ -60,7 +60,7 @@ The context marks `properties` and `references` with `@nest`. The keys inside th
 
 The prototype adds no SPARQL endpoint and no RDF store. Turtle is a view of one response ([ADR 0001](https://github.com/sequeless/sequeless-prototype/blob/main/docs/adr/0001-one-body-for-json-and-json-ld.md)).
 
-The prototype's main still writes `https://sequeless.dev/ns/api#` for its `api:` terms ([TypeContexts.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/jsonld/TypeContexts.java)). Its ontology copy, [reference.ttl](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/ontology/reference.ttl), uses `sequeless.dev` too. This course uses `sequeless.org`.
+The prototype's main writes `https://sequeless.org/ns/api#` for its `api:` terms ([TypeContexts.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/jsonld/TypeContexts.java)). Its ontology copy, [reference.ttl](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/ontology/reference.ttl), uses `sequeless.org` too. Earlier releases used `sequeless.dev`.
 
 ## Check yourself
 

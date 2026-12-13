@@ -54,7 +54,7 @@ When Sequeless validates an object, it names the object `urn:uuid:<id>` in the g
 
 The Postgres codec for the properties tags each value with its kind, such as `decimal` or `dateTime` ([ValueJsonCodec.java](https://github.com/sequeless/sequeless-store/blob/main/store-postgres-jsonb-adapter/src/main/java/org/sequeless/store/postgres/ValueJsonCodec.java)).
 
-The prototype's main still writes `https://sequeless.dev/ns/meta#` for `sq:` and `https://sequeless.dev/ns/ref#` for `ex:` in its copy of [reference.ttl](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/ontology/reference.ttl). The course uses `sequeless.org`. Check the prefix lines of the file that you import.
+The prototype's main writes `https://sequeless.org/ns/meta#` for `sq:` and `https://sequeless.org/ns/ref#` for `ex:` in its copy of [reference.ttl](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/ontology/reference.ttl). Earlier releases used `sequeless.dev`. Check the prefix lines of the file that you import.
 
 ## Check yourself
 
