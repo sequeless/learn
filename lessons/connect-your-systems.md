@@ -26,11 +26,11 @@ This lesson continues from [lesson 19]({{ "/lessons/build-your-first-model/" | r
 
 The prototype branch builds two directions, in three ways:
 
-- A client calls the REST API. The routes `/api/objects/{type}` and `/api/objects/{type}/{id}` serve every type of the Ontology ([REST contract](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/overview/contracts/rest-api.md)).
-- Sequeless calls an outside system. A transition with a `sq:Webhook` action sends the request. The adapter named by `sequeless.automation.adapter` sends it ([configuration page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/configuration.md), [automation page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/architecture/automation.md)). The inprocess adapter is a released artifact, not code in this repository. The app log names its jar, `automation-inprocess-adapter-0.1.2.jar`.
-- An outside system calls Sequeless. It sends `POST /api/objects/{type}/{id}/signals/{name}`. The transition whose `sq:signalName` matches fires. The API answers `202` with no body ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)).
+- A client calls the REST API. The routes `/api/objects/{type}` and `/api/objects/{type}/{id}` serve every type of the Ontology ([REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md)).
+- Sequeless calls an outside system. A transition with a `sq:Webhook` action sends the request. The adapter named by `sequeless.automation.adapter` sends it ([configuration page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/configuration.md), [automation page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/architecture/automation.md)). The inprocess adapter is a released artifact, not code in this repository. The app log names its jar, `automation-inprocess-adapter-0.1.2.jar`.
+- An outside system calls Sequeless. It sends `POST /api/objects/{type}/{id}/signals/{name}`. The transition whose `sq:signalName` matches fires. The API answers `202` with no body ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)).
 
-This branch has no login, no SPARQL endpoint and no triple store. The API has no identity provider, as the [README](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/README.md) says. Objects live in PostgreSQL. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/overview/contracts/rest-api.md) has no SPARQL route.
+This branch has no login, no SPARQL endpoint and no triple store. The API has no identity provider, as the [README](https://github.com/sequeless/sequeless-prototype/blob/main/README.md) says. Objects live in PostgreSQL. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md) has no SPARQL route.
 
 The sequence below shows the signal, the transition and the webhook. The reader's curl calls act as the outside system.
 
@@ -79,7 +79,7 @@ ex:TaskLifecycle
                 sq:body "{\"order\": \"${self.total}\"}" ] ) ] .
 ```
 
-The trigger is `sq:ExternalSignal`, and the signal name is `paymentReceived` ([vocabulary page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/architecture/sq-vocabulary.md)). The placeholder `${self.total}` is replaced by the object's total when the webhook is sent. The body keeps the lowercase word `order`, as the example file does.
+The trigger is `sq:ExternalSignal`, and the signal name is `paymentReceived` ([vocabulary page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/architecture/sq-vocabulary.md)). The placeholder `${self.total}` is replaced by the object's total when the webhook is sent. The body keeps the lowercase word `order`, as the example file does.
 
 ### Step b: dry run, then import
 
@@ -124,7 +124,7 @@ curl -sS http://localhost:8080/api/types/Task
 {"@context":{"@version":1.1,"@vocab":"https://sequeless.org/ns/api#","api":"https://sequeless.org/ns/api#","rdfs":"http://www.w3.org/2000/01/rdf-schema#","iri":"@id","label":"rdfs:label"},"@type":"api:Type","iri":"https://sequeless.org/ns/ref#Task","name":"Task","label":"Task","abstract":false,"superTypes":[],"group":null,"hidden":false,"properties":[{"kind":"attribute","iri":"https://sequeless.org/ns/ref#total","name":"total","label":"Total","order":1,"group":null,"hidden":false,"facet":false,"indexed":false,"searchable":false,"readOnly":false,"cardinalityMin":0,"cardinalityMax":1,"datatype":"DECIMAL","derivation":null,"filterable":true,"sortable":true,"operators":["eq","ne","in","lt","lte","gt","gte","isnull","notnull"]}],"stateMachine":{"iri":"https://sequeless.org/ns/ref#TaskLifecycle","states":[{"iri":"https://sequeless.org/ns/ref#Open","name":"Open","label":"Open","displayOrder":1},{"iri":"https://sequeless.org/ns/ref#Paid","name":"Paid","label":"Paid","displayOrder":2}],"initialState":"Open","transitions":[{"name":"paymentReceived","from":"Open","to":"Paid","hasGuard":false,"trigger":"EXTERNAL_SIGNAL","after":null,"signalName":"paymentReceived","watch":[],"guard":null,"guardMessage":null,"actions":[{"kind":"WEBHOOK","url":"http://127.0.0.1:9099/hook","method":"POST","body":"{\"order\": \"${self.total}\"}"}],"label":"Payment Received"}]}}
 ```
 
-The transition has the trigger `EXTERNAL_SIGNAL`, the signal name `paymentReceived`, and one action of kind `WEBHOOK`. The route is served by [TypesController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/TypesController.java).
+The transition has the trigger `EXTERNAL_SIGNAL`, the signal name `paymentReceived`, and one action of kind `WEBHOOK`. The route is served by [TypesController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/TypesController.java).
 
 ### Step d: add an object
 
@@ -159,7 +159,7 @@ Content-Length: 0
 Date: Sat, 12 Dec 2026 10:36:38 GMT
 ```
 
-The request has no body. The `202` has no body and no `ETag`. It means that the transition was applied before the reply. Its actions run afterwards ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)).
+The request has no body. The `202` has no body and no `ETag`. It means that the transition was applied before the reply. Its actions run afterwards ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)).
 
 ### Step f: read the object and the Run
 
@@ -188,7 +188,7 @@ curl -sS http://localhost:8080/api/automation/Task/runs
 {"items":[{"id":"fired:38ae18fd-c2cb-4323-9883-567f20aed3f4","occurredAt":"2026-12-12T10:36:38.762640Z","outcome":"FIRED","transition":"paymentReceived","transitionLabel":"Payment Received","trigger":"EXTERNAL_SIGNAL","objectId":"168246e7-4749-4893-8d1d-26d9b0800531","objectLabel":null,"fromState":"Open","toState":"Paid","principal":"anonymous","cause":null},{"id":"fired:f0f98745-83e5-4068-b258-095a419461a2","occurredAt":"2026-12-12T10:36:17.007578Z","outcome":"FIRED","transition":"pay","transitionLabel":null,"trigger":null,"objectId":"a41fa278-c87b-47eb-bd4c-adb00ddbce99","objectLabel":null,"fromState":"Open","toState":"Paid","principal":"anonymous","cause":null}],"page":0,"size":20,"totalItems":2,"totalPages":1,"facets":{}}
 ```
 
-The first entry is the signal. The second entry comes from lesson 19. Its `transitionLabel` and `trigger` are `null`, because the ontology has no `pay` transition now ([REST contract](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/overview/contracts/rest-api.md)).
+The first entry is the signal. The second entry comes from lesson 19. Its `transitionLabel` and `trigger` are `null`, because the ontology has no `pay` transition now ([REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md)).
 
 ### Step g: read what the receiver got
 
@@ -206,11 +206,11 @@ receiver: "POST /hook HTTP/1.1" 200 -
 
 The body has `75`. The placeholder `${self.total}` became the total of the object from step d. The receiver got one request for one signal.
 
-Without the setting, the relay sends no webhook ([OutboxRelay.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java)). The receiver then gets no request. With the inprocess adapter, a failed delivery does not appear in the Run either. [Lesson 19]({{ "/lessons/build-your-first-model/" | relative_url }}) explains where to look.
+Without the setting, the relay sends no webhook ([OutboxRelay.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java)). The receiver then gets no request. With the inprocess adapter, a failed delivery does not appear in the Run either. [Lesson 19]({{ "/lessons/build-your-first-model/" | relative_url }}) explains where to look.
 
 ### What is built and what is proposed
 
-The three ways above are built in this prototype branch. Hydra operations are not built. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/overview/contracts/rest-api.md) lists them as still not built. This lesson uses none of them.
+The three ways above are built in this prototype branch. Hydra operations are not built. The [REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md) lists them as still not built. This lesson uses none of them.
 
 <div class="note" markdown="1">
 

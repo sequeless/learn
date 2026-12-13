@@ -26,30 +26,30 @@ A service loads the model and checks each `ex:Task` against it. The model is a t
 
 ## In Sequeless
 
-This lesson runs the [sequeless-prototype](https://github.com/sequeless/sequeless-prototype/tree/spec/sequeless-org-namespace) API. Alex starts the prototype, loads a model into it, and checks what the API does with the model. Each response below comes from one verification run of the prototype.
+This lesson runs the [sequeless-prototype](https://github.com/sequeless/sequeless-prototype/tree/main) API. Alex starts the prototype, loads a model into it, and checks what the API does with the model. Each response below comes from one verification run of the prototype, recorded before the rename was merged, on the commit that the branch had then.
 
 ### Before you start
 
-- The prototype needs JDK 25, Maven 3.9 or later, and Docker. The [README](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/README.md) lists these prerequisites.
+- The prototype needs JDK 25, Maven 3.9 or later, and Docker. The [README](https://github.com/sequeless/sequeless-prototype/blob/main/README.md) lists these prerequisites.
 - Maven reads the parent POM from GitHub Packages. The README says that a `github` server entry with a read:packages token is needed in `~/.m2/settings.xml`.
 - The API listens on port 8080, as the README says. The commands in this lesson use that port.
-- The verification run connected to PostgreSQL at the container address `172.24.0.2:5432`, because `localhost:5432` was not reachable from its shell. This lesson uses `localhost:5432`, which [application.yaml](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/resources/application.yaml) sets, as the README says. The container address is a deviation of the verification run only.
+- The verification run connected to PostgreSQL at the container address `172.24.0.2:5432`, because `localhost:5432` was not reachable from its shell. This lesson uses `localhost:5432`, which [application.yaml](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/application.yaml) sets, as the README says. The container address is a deviation of the verification run only.
 - The commands use the object ID `a41fa278-c87b-47eb-bd4c-adb00ddbce99`, which the verification run created. Your IDs differ. Replace the ID with the one that your step c response gives you.
-- The features in this lesson need the `.org` namespace. They are on the local branch `spec/sequeless-org-namespace` of sequeless-prototype, and `main` does not have them yet. Push that branch before this lesson is published, or the prototype links will not resolve.
+- The features in this lesson need the `.org` namespace. The rename is on the prototype's `main`, merged through pull request 347.
 
 ### Setup 1: check out the prototype
 
-Check out the branch `spec/sequeless-org-namespace`, in a clone of sequeless-prototype.
+Check out the branch `main`, in a clone of sequeless-prototype.
 
 ```bash
-git checkout spec/sequeless-org-namespace
+git checkout main
 ```
 
-The verification run printed this output. Git first reports the new local branch. The last line is a message about tracking the branch.
+Git prints two lines. The first says that `main` is already checked out. The second says that the branch is up to date with `origin/main`.
 
 ```text
-Switched to a new branch 'spec/sequeless-org-namespace'
-branch 'spec/sequeless-org-namespace' set up to track 'origin/spec/sequeless-org-namespace'.
+Already on 'main'
+Your branch is up to date with 'origin/main'.
 ```
 
 Run the next commands in the folder of that checkout.
@@ -83,7 +83,7 @@ The verification run printed these lines at the end of the build.
 docker compose up -d
 ```
 
-The [compose file](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docker-compose.yml) starts PostgreSQL 18 on port 5432. It also starts a Temporal dev server. The API uses Temporal only when `sequeless.automation.adapter` is `temporal`, as the README says.
+The [compose file](https://github.com/sequeless/sequeless-prototype/blob/main/docker-compose.yml) starts PostgreSQL 18 on port 5432. It also starts a Temporal dev server. The API uses Temporal only when `sequeless.automation.adapter` is `temporal`, as the README says.
 
 After a few seconds, run `docker ps`. It should list a Postgres container with the status `healthy`. The container name depends on the name of your folder.
 
@@ -93,7 +93,7 @@ After a few seconds, run `docker ps`. It should list a Postgres container with t
 SEQUELESS_AUTOMATION_ADAPTER=inprocess mvn -pl sequeless-app spring-boot:run
 ```
 
-The README starts the API with `mvn -pl sequeless-app spring-boot:run`. This command adds one variable. The variable sets the property `sequeless.automation.adapter` to `inprocess`. That property chooses the automation adapter, which applies the actions of each transition, including the webhook. Its values are `inprocess` and `temporal`. It is unset by default, so no adapter is wired ([configuration page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/configuration.md)). The [application.yaml](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/resources/application.yaml) file does not set it. The configuration page also shows the environment variable form, `SEQUELESS_AUTHZ_ADAPTER`, for another property.
+The README starts the API with `mvn -pl sequeless-app spring-boot:run`. This command adds one variable. The variable sets the property `sequeless.automation.adapter` to `inprocess`. That property chooses the automation adapter, which applies the actions of each transition, including the webhook. Its values are `inprocess` and `temporal`. It is unset by default, so no adapter is wired ([configuration page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/configuration.md)). The [application.yaml](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/application.yaml) file does not set it. The configuration page also shows the environment variable form, `SEQUELESS_AUTHZ_ADAPTER`, for another property.
 
 Without this setting, the transition in step g fires, but no webhook is sent. Step h shows what you see.
 
@@ -124,7 +124,7 @@ Date: Sat, 12 Dec 2026 10:36:02 GMT
 {"tenant":"default","principal":"anonymous","displayName":"anonymous","roles":[],"decision":{"allowed":true,"reason":"permit-all adapter: all requests are allowed"}}
 ```
 
-The API has no login yet. The README says that no identity provider is wired up yet. The [permit-all adapter](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/adapter/authz/permitall/PermitAllAuthorizationPort.java) allows every request.
+The API has no login yet. The README says that no identity provider is wired up yet. The [permit-all adapter](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/adapter/authz/permitall/PermitAllAuthorizationPort.java) allows every request.
 
 Alex makes the calls in steps a to h in order. The sequence below shows each call and its reply.
 
@@ -197,11 +197,11 @@ ex:TaskLifecycle
                 sq:body "{\"order\": \"${self.total}\"}" ] ) ] .
 ```
 
-A `sq:Webhook` action sends an HTTP request to its `sq:url` when the transition fires. The [automation page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/architecture/automation.md) describes the in-process delivery. The [vocabulary page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/architecture/sq-vocabulary.md) lists `sq:url`, `sq:method` and `sq:body`. The URL path and the body use the lowercase word `order`, as the example file does.
+A `sq:Webhook` action sends an HTTP request to its `sq:url` when the transition fires. The [automation page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/architecture/automation.md) describes the in-process delivery. The [vocabulary page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/architecture/sq-vocabulary.md) lists `sq:url`, `sq:method` and `sq:body`. The URL path and the body use the lowercase word `order`, as the example file does.
 
 ### Step b: dry run, then import
 
-Before you import, list the types. The list holds the reference types that the API loads at startup ([application.yaml](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/resources/application.yaml)).
+Before you import, list the types. The list holds the reference types that the API loads at startup ([application.yaml](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/application.yaml)).
 
 ```bash
 curl -sS http://localhost:8080/api/types
@@ -227,7 +227,7 @@ Date: Sat, 12 Dec 2026 10:36:02 GMT
 {"accepted":true,"typeCount":1,"consistent":true,"issues":[],"dryRun":true}
 ```
 
-A dry run returns no `ETag`. The import is the same request without `mode`. It replaces the whole ontology ([OntologyController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/OntologyController.java)).
+A dry run returns no `ETag`. The import is the same request without `mode`. It replaces the whole ontology ([OntologyController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/OntologyController.java)).
 
 ```bash
 curl -sS -i -X POST http://localhost:8080/api/ontology -H 'Content-Type: text/turtle' --data-binary @build-your-first-model.ttl
@@ -244,7 +244,7 @@ Date: Sat, 12 Dec 2026 10:36:02 GMT
 {"accepted":true,"typeCount":1,"consistent":true,"issues":[],"dryRun":false}
 ```
 
-The `ETag` holds the ontology version ([OntologyController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/OntologyController.java)).
+The `ETag` holds the ontology version ([OntologyController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/OntologyController.java)).
 
 List the types again.
 
@@ -280,7 +280,7 @@ The `audit` value is trimmed. The request sends `129.00`, and the response retur
 
 ### Step d: read the object as JSON-LD and as Turtle
 
-The `Accept` header chooses the format. The [configuration page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/configuration.md) says that the API accepts `Accept: text/turtle`.
+The `Accept` header chooses the format. The [configuration page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/configuration.md) says that the API accepts `Accept: text/turtle`.
 
 ```bash
 curl -sS -i -H 'Accept: application/ld+json' http://localhost:8080/api/objects/Task/a41fa278-c87b-47eb-bd4c-adb00ddbce99
@@ -297,7 +297,7 @@ Date: Sat, 12 Dec 2026 10:36:16 GMT
 {"@context":"/api/types/Task/context","@id":"/api/objects/Task/a41fa278-c87b-47eb-bd4c-adb00ddbce99","@type":"https://sequeless.org/ns/ref#Task","id":"a41fa278-c87b-47eb-bd4c-adb00ddbce99","type":"Task","typeIri":"https://sequeless.org/ns/ref#Task","version":1,"state":"Open","properties":{"total":129.0},"audit":{...},"references":{}}
 ```
 
-The `audit` value is trimmed. The `@id` is a path, not a full IRI. The base IRI is unset, so the identifiers are path-only ([configuration page](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/configuration.md)).
+The `audit` value is trimmed. The `@id` is a path, not a full IRI. The base IRI is unset, so the identifiers are path-only ([configuration page](https://github.com/sequeless/sequeless-prototype/blob/main/docs/configuration.md)).
 
 ```bash
 curl -sS -i -H 'Accept: text/turtle' http://localhost:8080/api/objects/Task/a41fa278-c87b-47eb-bd4c-adb00ddbce99
@@ -340,7 +340,7 @@ PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
 
 The Turtle response starts with eight `PREFIX` lines, for `api`, `ex`, `hydra`, `owl`, `rdfs`, `sh`, `sq` and `xsd`. The block above shows all of them, with no trimming.
 
-The Turtle base is the request URL. With `sequeless.api.base-iri` unset, the Turtle resolves against the request URL ([application.yaml](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/resources/application.yaml)). So the subject is an absolute IRI on the port that you call. The base IRI follows the port.
+The Turtle base is the request URL. With `sequeless.api.base-iri` unset, the Turtle resolves against the request URL ([application.yaml](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/resources/application.yaml)). So the subject is an absolute IRI on the port that you call. The base IRI follows the port.
 
 The Turtle shows `"129"^^xsd:decimal`, and the JSON shows `129.0`.
 
@@ -361,11 +361,11 @@ Connection: close
 {"detail":"Validation failed (SHACL): 1 violation(s): [Violation[path=https://sequeless.org/ns/ref#total, message=Data value \"-5\"^^xsd:decimal is not greater than or equal to 0]]","instance":"/api/objects/Task/a41fa278-c87b-47eb-bd4c-adb00ddbce99","status":400,"title":"Validation failed","type":"https://sequeless.org/problems/validation","source":"shacl","violations":[{"property":"total","propertyIri":"https://sequeless.org/ns/ref#total","message":"Data value \"-5\"^^xsd:decimal is not greater than or equal to 0"}]}
 ```
 
-The shape from step a rejects the value. The error body is a [problem detail]({{ "/glossary/#problem-details" | relative_url }}). Its `source` is `shacl`, and `violations` names the property. The 400 status covers SHACL failures ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)). The object keeps version 1, which step f needs.
+The shape from step a rejects the value. The error body is a [problem detail]({{ "/glossary/#problem-details" | relative_url }}). Its `source` is `shacl`, and `violations` names the property. The 400 status covers SHACL failures ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)). The object keeps version 1, which step f needs.
 
 ### Step f: send edits with a version
 
-Each edit, and each `POST` to `.../transitions/{name}`, needs a version. Send it in the `If-Match` header, or in the body as `version` for an edit or `expectedVersion` for a transition. An edit or a transition with neither gets 428 ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)). One with an old version gets 409 ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)).
+Each edit, and each `POST` to `.../transitions/{name}`, needs a version. Send it in the `If-Match` header, or in the body as `version` for an edit or `expectedVersion` for a transition. An edit or a transition with neither gets 428 ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)). One with an old version gets 409 ([ObjectsController.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/rest/ObjectsController.java)).
 
 This edit has the right version:
 
@@ -467,9 +467,9 @@ A [Run](https://github.com/sequeless/sequeless-home/blob/main/GLOSSARY.md#automa
 
 ### What the Run does not show
 
-With the inprocess adapter, a failed webhook does not appear in the Run. The Run still reads `FIRED` after the delivery fails. The Run comes from what the Store already records ([REST contract](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/docs/overview/contracts/rest-api.md)), and the Store recorded the transition.
+With the inprocess adapter, a failed webhook does not appear in the Run. The Run still reads `FIRED` after the delivery fails. The Run comes from what the Store already records ([REST contract](https://github.com/sequeless/sequeless-prototype/blob/main/docs/overview/contracts/rest-api.md)), and the Store recorded the transition.
 
-The app log shows the failed delivery. The outbox gives up after three failed attempts ([OutboxRelay.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java)). The log has three warnings for this webhook and no fourth. The first warning reads as below. The other two have the same message and later timestamps. The stack trace after the exception line is not shown.
+The app log shows the failed delivery. The outbox gives up after three failed attempts ([OutboxRelay.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java)). The log has three warnings for this webhook and no fourth. The first warning reads as below. The other two have the same message and later timestamps. The stack trace after the exception line is not shown.
 
 ```text
 2026-12-12T10:36:17.940Z  WARN 3716927 --- [sequeless-app] [cess-timer-tick] o.sequeless.app.automation.OutboxRelay   : Failed to ingest one outbox row; leaving it for a later poll
@@ -477,11 +477,11 @@ The app log shows the failed delivery. The outbox gives up after three failed at
 org.sequeless.automation.inprocess.WebhookDeliveryException: Webhook delivery to https://example.org/hooks/order-paid failed after 3 attempts
 ```
 
-The warning comes from [OutboxRelay.java](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java). The exception comes from the released inprocess adapter.
+The warning comes from [OutboxRelay.java](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java). The exception comes from the released inprocess adapter.
 
 The verification environment has no outbound network. The request to `https://example.org/hooks/order-paid` is therefore not delivered there. On a machine with network access, the call may succeed. This lesson does not show that result.
 
-Without the setting, no adapter is configured. The [relay](https://github.com/sequeless/sequeless-prototype/blob/spec/sequeless-org-namespace/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java) returns before it reads any outbox row. So no webhook is sent.
+Without the setting, no adapter is configured. The [relay](https://github.com/sequeless/sequeless-prototype/blob/main/sequeless-app/src/main/java/org/sequeless/app/automation/OutboxRelay.java) returns before it reads any outbox row. So no webhook is sent.
 
 ## Check yourself
 
